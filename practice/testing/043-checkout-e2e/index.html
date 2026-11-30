@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Тестовый checkout</title>
+</head>
+<body>
+  <main>
+    <h1>Оформление заказа</h1>
+    <form>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+      <button type="submit">Оформить</button>
+    </form>
+    <p role="alert"></p>
+    <p role="status"></p>
+  </main>
+  <script>
+    const form = document.querySelector('form');
+    const submit = form.querySelector('button');
+    const error = document.querySelector('[role="alert"]');
+    const status = document.querySelector('[role="status"]');
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      submit.disabled = true;
+      error.textContent = '';
+      status.textContent = '';
+      try {
+        const email = new FormData(form).get('email');
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, sku: 'mug-1' }),
+        });
+        if (!response.ok) throw new Error('Сбой API');
+        const order = await response.json();
+        status.textContent = 'Заказ ' + order.id + ' оформлен';
+      } catch {
+        error.textContent = 'Не удалось оформить заказ';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

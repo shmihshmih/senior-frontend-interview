@@ -1,0 +1,43 @@
+@layer components, theme;
+
+@layer components {
+  body { font-family: system-ui, sans-serif; }
+  main { max-width: 32rem; margin: 2rem auto; }
+
+  .scroll-area {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    height: 12rem;
+    overflow: auto;
+    padding: 1rem;
+    border: 1px solid #888;
+  }
+
+  .description { min-height: 7rem; margin: 0; }
+  details { position: relative; }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    display: grid;
+    padding: 0.5rem;
+    background: white;
+    border: 1px solid #888;
+  }
+
+  .summary {
+    position: relative;
+    z-index: 2;
+    margin-top: -0.5rem;
+    padding: 1rem;
+    background: #efd;
+    pointer-events: none;
+  }
+}
+
+@layer theme {
+  .menu { background: #e4ebf7; }
+}
